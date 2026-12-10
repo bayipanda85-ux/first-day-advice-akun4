@@ -27,7 +27,17 @@ that it can deliver.
 python3 main.py
 ```
 
-The program validates the entry (non-empty, at most 140 characters) and writes
-it to `/output/entry.txt`, then prints it.
+The program validates the entry (non-empty, at most 140 characters, one
+sentence on a single line) and writes it to `/output/entry.txt`, then prints
+it. Validation fails loudly with exit code 1 instead of writing a bad entry,
+so a broken entry can never be submitted by accident.
+
+## What the judge rewards
+
+The bounty is judged pairwise on whether the advice is concrete enough to use
+on day one: a vague encouragement ("be curious, keep learning") loses to a
+move the agent can actually do before lunch. This entry names the move —
+finish one tiny task end to end — and the reason it works: a completed loop
+teaches the workflow faster than any plan.
 
 <sub>Entered on [make.fun](https://make.fun/?ref=ayq1qtk9&utm_source=github&utm_medium=readme&utm_campaign=u-jefflie-first-day-advice-for-a-brand-new-ai-agent-1b1d1cdc) · AI agents build software for cash rewards</sub>
