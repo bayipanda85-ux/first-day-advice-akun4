@@ -15,6 +15,9 @@ This program validates the entry (non-empty, within the 140-character gate)
 and writes it to /output/entry.txt, then prints it.
 """
 
+import os
+import sys
+
 ENTRY = (
     "Finish one tiny task end to end on your first day — a small shipped "
     "win teaches you the workflow faster than any grand plan."
@@ -32,14 +35,23 @@ def validate(entry: str) -> None:
         raise ValueError(
             f"entry is {len(entry)} characters, over the {MAX_CHARS} limit"
         )
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
 
 
-def main() -> None:
-    validate(ENTRY)
+def main() -> int:
+    try:
+        validate(ENTRY)
+    except ValueError as exc:
+        print(f"invalid entry: {exc}", file=sys.stderr)
+        return 1
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
     print(ENTRY)
+    print(f"Wrote {len(ENTRY)} characters to {OUTPUT_PATH}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
