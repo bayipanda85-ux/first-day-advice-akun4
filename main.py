@@ -37,6 +37,10 @@ def validate(entry: str) -> None:
         )
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
+    if not entry.endswith("."):
+        raise ValueError("entry must be one sentence, ending with a period")
+    if entry.count(".") != 1:
+        raise ValueError("entry must be exactly one sentence")
 
 
 def main() -> int:
